@@ -1,0 +1,77 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": [],
+      "authorship_tag": "ABX9TyPVkm7qbknkFiO7dCtKyknb",
+      "include_colab_link": true
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "view-in-github",
+        "colab_type": "text"
+      },
+      "source": [
+        "<a href=\"https://colab.research.google.com/github/harshita1607/Digital-Forensics-Project./blob/main/Digital%20Evidence%20Integrity%20Verifier\" target=\"_parent\"><img src=\"https://colab.research.google.com/assets/colab-badge.svg\" alt=\"Open In Colab\"/></a>"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 6,
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "2Tpu_opWKsv4",
+        "outputId": "39528d90-3abc-48c8-df61-fb7a0be76ab4"
+      },
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Original Evidence Fingerprint (SHA-256):\n",
+            "199fc7f0f1ef0e13f2d5fa8d518b806b689d4cf7f133cc8ef72ae92b04092178\n"
+          ]
+        }
+      ],
+      "source": [
+        "import hashlib\n",
+        "\n",
+        "def get_file_hash(filename):\n",
+        "    sha256 = hashlib.sha256()\n",
+        "    with open(filename, \"rb\") as f:\n",
+        "        for chunk in iter(lambda: f.read(4096), b\"\"):\n",
+        "            sha256.update(chunk)\n",
+        "    return sha256.hexdigest()\n",
+        "\n",
+        "# Create a sample evidence file\n",
+        "with open(\"evidence.txt\", \"w\") as f:\n",
+        "    f.write(\"Original bank transaction log: Rs 40,000\")\n",
+        "\n",
+        "print(\"Original Evidence Fingerprint (SHA-256):\")\n",
+        "print(get_file_hash(\"evidence.txt\"))\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "source": [
+        "Rs 50,000"
+      ],
+      "metadata": {
+        "id": "3mm_KmzLLJmY"
+      }
+    }
+  ]
+}
